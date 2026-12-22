@@ -1674,8 +1674,49 @@ footer .wrap > span {
   }
 }
 @media (max-width: 700px) {
-  .full-shelf .book { width: 46px; }
-  .full-shelf .book:first-child { width: 58px; }
+  .full-shelf .book {
+    width: 46px;
+  }
+  .full-shelf .book:first-child {
+    width: 58px;
+  }
 }
-[role="dialog"] > button { min-width: 48px; min-height: 48px; display: flex; align-items: center; justify-content: center; }
-.hero-art { overflow: clip; }
+[role="dialog"] > button {
+  min-width: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-art {
+  overflow: clip;
+}
+.big-page .image-button {
+  max-width: 340px;
+  transform: rotate(-2deg);
+  box-shadow: 0 8px 22px var(--paper-shadow);
+}
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 210 / 297;
+}
+.book-page-preview {
+  width: 28px;
+  height: 38px;
+  object-fit: cover;
+  margin: 3px auto;
+}
+.book-mini .book-page-preview {
+  display: none;
+}
+.full-shelf .book-page-preview {
+  width: 21px;
+  height: 28px;
+}
+@media (max-width: 700px) {
+  .big-page .image-button {
+    max-width: 285px;
+  }
+}
+.page-lightbox h2 { padding-right: 52px; }

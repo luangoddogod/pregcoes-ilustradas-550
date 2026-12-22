@@ -15,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { CAPA_KIDS, PAGINAS, PLANOS, WHATSAPP_SUPORTE, mostrarBarra } from "@/lib/offer";
+import { CAPA_KIDS, PAGINAS, PLANOS, mostrarBarra } from "@/lib/offer";
 
 const description =
   "Mais de 550 pregações bíblicas ilustradas em PDF, cada uma completa em uma página A4. Pagamento único a partir de R$ 10 e garantia de 7 dias.";
@@ -78,7 +78,7 @@ const faqs = [
   ],
   [
     "Não recebi o e-mail. E agora?",
-    "Confira o spam e a aba Promoções. Se não encontrar, fale com o suporte pelo WhatsApp.",
+    "Confira o spam e a aba Promoções e verifique se o pagamento já foi confirmado.",
   ],
 ];
 
@@ -107,7 +107,7 @@ function Book({ kind = "sermons", mini = false }: { kind?: string; mini?: boolea
   return (
     <div className={`book book-${kind} ${mini ? "book-mini" : ""}`} aria-hidden="true">
       {kind === "kids" && CAPA_KIDS ? (
-        <img src={CAPA_KIDS} alt="" loading="lazy" />
+        <img src={CAPA_KIDS} alt="" loading="lazy" width={1200} height={1697} />
       ) : (
         <>
           <span className="book-caption">{kind === "kids" ? "KIDS" : "PARA ESTUDAR E PREGAR"}</span>
@@ -125,7 +125,18 @@ function Book({ kind = "sermons", mini = false }: { kind?: string; mini?: boolea
             )}
           </strong>
           <span className="book-title">{title}</span>
-          <div className="book-sprig">❧</div>
+          {kind === "sermons" && PAGINAS[0] ? (
+            <img
+              className="book-page-preview"
+              src={PAGINAS[0].src}
+              alt=""
+              loading="lazy"
+              width={1200}
+              height={1697}
+            />
+          ) : (
+            <div className="book-sprig">❧</div>
+          )}
           <span className="book-footer">COM FÉ, CLAREZA E PROPÓSITO</span>
         </>
       )}
@@ -281,6 +292,8 @@ function Index() {
                       alt={p.titulo}
                       key={p.src}
                       fetchPriority={i === 2 ? "high" : "auto"}
+                      width={1200}
+                      height={1697}
                     />
                   ))
                 : [0, 1, 2].map((i) => (
@@ -337,7 +350,13 @@ function Index() {
                   onClick={() => setImage(PAGINAS[0] ?? null)}
                   aria-label="Ampliar a página da pregação"
                 >
-                  <img src={PAGINAS[0].src} alt={PAGINAS[0].titulo} loading="lazy" />
+                  <img
+                    src={PAGINAS[0].src}
+                    alt={PAGINAS[0].titulo}
+                    loading="lazy"
+                    width={1200}
+                    height={1697}
+                  />
                 </button>
               ) : (
                 <StructurePage />
@@ -384,7 +403,7 @@ function Index() {
                     key={p.src}
                     aria-label={`Ampliar: ${p.titulo}`}
                   >
-                    <img src={p.src} alt={p.titulo} loading="lazy" />
+                    <img src={p.src} alt={p.titulo} loading="lazy" width={1200} height={1697} />
                   </button>
                 ))
               ) : (
@@ -581,16 +600,6 @@ function Index() {
                 </details>
               ))}
             </div>
-            <button
-              className="support-link"
-              onClick={() =>
-                WHATSAPP_SUPORTE
-                  ? window.location.assign(WHATSAPP_SUPORTE)
-                  : setNotice("O contato de suporte será disponibilizado em breve.")
-              }
-            >
-              💬 Falar com o suporte no WhatsApp <ArrowRight size={18} />
-            </button>
           </div>
         </section>
         <section className="section final-section wrap reveal">
