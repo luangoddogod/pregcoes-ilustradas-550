@@ -12,4 +12,13 @@ describe("Oferta definida no briefing", () => {
     expect(mostrarBarra(false, true)).toBe(false);
     expect(mostrarBarra(true, true)).toBe(false);
   });
+  it("oculta a barra quando a seção final está visível", () => {
+    expect(mostrarBarra(false, false, true, false)).toBe(false);
+  });
+  it("oculta a barra quando o rodapé está visível", () => {
+    expect(mostrarBarra(false, false, false, true)).toBe(false);
+  });
+  it("permite a barra fora das quatro seções", () => {
+    expect(mostrarBarra(false, false, false, false)).toBe(true);
+  });
 });

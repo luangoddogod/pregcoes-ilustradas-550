@@ -1,8 +1,9 @@
-import pagina1 from "@/assets/pregacao-pagina-1.webp.asset.json";
-import pagina2 from "@/assets/pregacao-pagina-2.webp.asset.json";
-import pagina3 from "@/assets/pregacao-pagina-3.webp.asset.json";
-import pagina4 from "@/assets/pregacao-pagina-4.webp.asset.json";
-import pagina5 from "@/assets/pregacao-pagina-5.webp.asset.json";
+import pagina1 from "@/assets/pregacao-exemplo-1-900.webp.asset.json";
+import pagina2 from "@/assets/pregacao-exemplo-2-900.webp.asset.json";
+import pagina3 from "@/assets/pregacao-exemplo-3-900.webp.asset.json";
+import pagina4 from "@/assets/pregacao-exemplo-4-900.webp.asset.json";
+import pagina5 from "@/assets/pregacao-exemplo-5-900.webp.asset.json";
+import capaKids from "@/assets/mapas-palavra-kids-k1.webp.asset.json";
 
 // Preencha estes links com os destinos reais antes de publicar.
 export const CHECKOUT_BASICO = "";
@@ -16,13 +17,18 @@ export const PAGINAS: { src: string; titulo: string }[] = [
   { src: pagina4.url, titulo: "2 Crônicas 15 — Ouvir a Palavra e responder com atitudes" },
   { src: pagina5.url, titulo: "Neemias 12 — A gratidão que reúne toda a comunidade" },
 ];
-export const CAPA_KIDS = "";
+export const CAPA_KIDS = capaKids.url;
 export const PLANOS = {
   basico: { nome: "Pregações", valor: 10, checkout: CHECKOUT_BASICO },
   completo: { nome: "Completo", valor: 19.9, checkout: CHECKOUT_COMPLETO },
 } as const;
-export function mostrarBarra(aberturaVisivel: boolean, planosVisiveis: boolean) {
-  return !aberturaVisivel && !planosVisiveis;
+export function mostrarBarra(
+  aberturaVisivel: boolean,
+  planosVisiveis: boolean,
+  finalVisivel = false,
+  rodapeVisivel = false,
+) {
+  return !aberturaVisivel && !planosVisiveis && !finalVisivel && !rodapeVisivel;
 }
 // Não instalar nem disparar eventos Meta neste contexto religioso sem análise
 // de elegibilidade: eventos podem revelar dados sensíveis sobre religião.

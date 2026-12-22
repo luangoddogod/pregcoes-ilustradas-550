@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import {
   ArrowRight,
   BookOpen,
@@ -107,7 +108,14 @@ function Book({ kind = "sermons", mini = false }: { kind?: string; mini?: boolea
   return (
     <div className={`book book-${kind} ${mini ? "book-mini" : ""}`} aria-hidden="true">
       {kind === "kids" && CAPA_KIDS ? (
-        <img src={CAPA_KIDS} alt="" loading="lazy" width={1200} height={1697} />
+        <img
+          className="book-real-cover"
+          src={CAPA_KIDS}
+          alt=""
+          loading="lazy"
+          width={700}
+          height={990}
+        />
       ) : (
         <>
           <span className="book-caption">{kind === "kids" ? "KIDS" : "PARA ESTUDAR E PREGAR"}</span>
@@ -131,8 +139,8 @@ function Book({ kind = "sermons", mini = false }: { kind?: string; mini?: boolea
               src={PAGINAS[0].src}
               alt=""
               loading="lazy"
-              width={1200}
-              height={1697}
+              width={900}
+              height={1273}
             />
           ) : (
             <div className="book-sprig">❧</div>
@@ -192,11 +200,26 @@ function StructurePage({ className = "" }: { className?: string }) {
 function Index() {
   const heroRef = useRef<HTMLElement>(null);
   const plansRef = useRef<HTMLElement>(null);
+  const finalRef = useRef<HTMLElement>(null);
+  const footerRef = useRef<HTMLElement>(null);
+  const [finalVisible, setFinalVisible] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
+  const [galleryRef, galleryApi] = useEmblaCarousel({ align: "center", containScroll: false });
+  const [selectedPage, setSelectedPage] = useState(0);
   const [heroVisible, setHeroVisible] = useState(true);
   const [plansVisible, setPlansVisible] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const [image, setImage] = useState<{ src: string; titulo: string } | null>(null);
   const [notice, setNotice] = useState("");
+  useEffect(() => {
+    if (!galleryApi) return;
+    const updatePage = () => setSelectedPage(galleryApi.selectedScrollSnap());
+    updatePage();
+    galleryApi.on("select", updatePage).on("reInit", updatePage);
+    return () => {
+      galleryApi.off("select", updatePage).off("reInit", updatePage);
+    };
+  }, [galleryApi]);
   useEffect(() => {
     setHydrated(true);
     const heroObserver = new IntersectionObserver(([entry]) =>
@@ -205,8 +228,16 @@ function Index() {
     const plansObserver = new IntersectionObserver(([entry]) =>
       setPlansVisible(entry?.isIntersecting ?? false),
     );
+    const endObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.target === finalRef.current) setFinalVisible(entry.isIntersecting);
+        if (entry.target === footerRef.current) setFooterVisible(entry.isIntersecting);
+      });
+    });
     if (heroRef.current) heroObserver.observe(heroRef.current);
     if (plansRef.current) plansObserver.observe(plansRef.current);
+    if (finalRef.current) endObserver.observe(finalRef.current);
+    if (footerRef.current) endObserver.observe(footerRef.current);
     const sections = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
@@ -221,6 +252,7 @@ function Index() {
     return () => {
       heroObserver.disconnect();
       plansObserver.disconnect();
+      endObserver.disconnect();
       sections.disconnect();
     };
   }, []);
@@ -292,8 +324,8 @@ function Index() {
                       alt={p.titulo}
                       key={p.src}
                       fetchPriority={i === 2 ? "high" : "auto"}
-                      width={1200}
-                      height={1697}
+                      width={900}
+                      height={1273}
                     />
                   ))
                 : [0, 1, 2].map((i) => (
@@ -354,8 +386,8 @@ function Index() {
                     src={PAGINAS[0].src}
                     alt={PAGINAS[0].titulo}
                     loading="lazy"
-                    width={1200}
-                    height={1697}
+                    width={900}
+                    height={1273}
                   />
                 </button>
               ) : (
@@ -394,28 +426,51 @@ function Index() {
                   : "As páginas originais serão exibidas aqui assim que forem adicionadas."}
               </p>
             </div>
-            <div className="gallery" aria-label="Galeria de páginas">
-              {PAGINAS.length ? (
-                PAGINAS.map((p) => (
-                  <button
-                    className="gallery-item image-button"
-                    onClick={() => setImage(p)}
-                    key={p.src}
-                    aria-label={`Ampliar: ${p.titulo}`}
-                  >
-                    <img src={p.src} alt={p.titulo} loading="lazy" width={1200} height={1697} />
-                  </button>
-                ))
-              ) : (
-                <div className="gallery-pending">
-                  <BookOpen size={30} />
-                  <p>
-                    Um material feito para estudar com calma
-                    <br />e levar a mensagem com clareza.
-                  </p>
-                  <span>Imagens reais em breve</span>
-                </div>
-              )}
+            <div className="gallery" aria-label="Galeria de páginas" ref={galleryRef}>
+              <div className="gallery-track">
+                {PAGINAS.length ? (
+                  PAGINAS.map((p) => (
+                    <button
+                      className="gallery-item image-button"
+                      onClick={() => setImage(p)}
+                      type="button"
+                      key={p.src}
+                      aria-label={`Ampliar: ${p.titulo}`}
+                    >
+                      <img
+                        src={p.src}
+                        alt={p.titulo}
+                        loading="lazy"
+                        width={900}
+                        height={1273}
+                        draggable={false}
+                      />
+                    </button>
+                  ))
+                ) : (
+                  <div className="gallery-pending">
+                    <BookOpen size={30} />
+                    <p>
+                      Um material feito para estudar com calma
+                      <br />e levar a mensagem com clareza.
+                    </p>
+                    <span>Imagens reais em breve</span>
+                  </div>
+                )}
+              </div>
+            </div>
+            <div className="gallery-dots" role="group" aria-label="Escolher página da galeria">
+              {PAGINAS.map((p, index) => (
+                <button
+                  type="button"
+                  key={p.src}
+                  aria-label={`Ver página ${index + 1}`}
+                  aria-pressed={selectedPage === index}
+                  onClick={() => galleryApi?.scrollTo(index)}
+                >
+                  <span />
+                </button>
+              ))}
             </div>
           </div>
         </section>
@@ -479,7 +534,10 @@ function Index() {
                   ) : (
                     <div className="basic-note">Para quem quer apenas as pregações</div>
                   )}
-                  <button className="buy-button" onClick={() => buy(plan)}>
+                  <button
+                    className={`buy-button ${complete ? "" : "buy-button-outline"}`}
+                    onClick={() => buy(plan)}
+                  >
                     {complete ? "Quero o plano Completo" : "Quero só as pregações"}
                     <ArrowRight size={20} />
                   </button>
@@ -602,7 +660,7 @@ function Index() {
             </div>
           </div>
         </section>
-        <section className="section final-section wrap reveal">
+        <section className="section final-section wrap reveal" ref={finalRef}>
           <span className="final-sprig" aria-hidden="true">
             ❧
           </span>
@@ -622,7 +680,7 @@ function Index() {
         </section>
         <section hidden aria-label="Depoimentos reais" />
       </main>
-      <footer>
+      <footer ref={footerRef}>
         <div className="wrap">
           <div className="brand">
             <BookOpen />
@@ -639,7 +697,7 @@ function Index() {
           Página pronta
         </span>
       )}
-      {mostrarBarra(heroVisible, plansVisible) && (
+      {mostrarBarra(heroVisible, plansVisible, finalVisible, footerVisible) && (
         <div className="mobile-sticky" data-testid="mobile-plan-bar">
           <PlanLink>Ver planos · a partir de R$ 10</PlanLink>
         </div>
@@ -648,7 +706,9 @@ function Index() {
         <DialogContent className="page-lightbox">
           <DialogTitle>{image?.titulo ?? "Página do material"}</DialogTitle>
           <DialogDescription>Visualização ampliada da página original.</DialogDescription>
-          {image && <img src={image.src} alt={image.titulo} />}
+          {image && (
+            <img src={image.src} alt={image.titulo} loading="lazy" width={900} height={1273} />
+          )}
         </DialogContent>
       </Dialog>
       <Dialog open={Boolean(notice)} onOpenChange={(open) => !open && setNotice("")}>

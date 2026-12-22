@@ -643,16 +643,23 @@ img {
   background: color-mix(in oklch, var(--purple-soft) 23%, var(--background));
 }
 .gallery {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.gallery:active {
+  cursor: grabbing;
+}
+.gallery-track {
   display: flex;
   gap: 25px;
-  overflow: auto;
-  scroll-snap-type: x mandatory;
   padding: 15px 9px 25px;
-  scrollbar-color: var(--border) transparent;
 }
 .gallery-item {
   flex: 0 0 220px;
-  scroll-snap-align: center;
+  min-width: 0;
+  user-select: none;
+  cursor: inherit;
   box-shadow: 0 8px 17px var(--paper-shadow);
   transform: rotate(-1deg);
 }
@@ -801,6 +808,13 @@ img {
 .book-kids {
   --book-bg: var(--blue-soft);
 }
+.book-real-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .full-shelf {
   gap: 6px;
 }
@@ -927,6 +941,42 @@ img {
   font-size: 16px;
   gap: 12px;
   margin-top: auto;
+}
+.buy-button-outline {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  box-shadow: none;
+}
+.buy-button-outline:hover {
+  background: var(--green-soft);
+  color: var(--primary);
+  box-shadow: none;
+}
+.gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+.gallery-dots button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+}
+.gallery-dots span {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--purple);
+  background: var(--purple-soft);
+  border-radius: 50%;
+}
+.gallery-dots button[aria-pressed="true"] span {
+  background: var(--primary);
+  border-color: var(--primary);
+  transform: scale(1.25);
 }
 .plan-guarantee {
   font-size: 12px;
@@ -1719,4 +1769,6 @@ footer .wrap > span {
     max-width: 285px;
   }
 }
-.page-lightbox h2 { padding-right: 52px; }
+.page-lightbox h2 {
+  padding-right: 52px;
+}
