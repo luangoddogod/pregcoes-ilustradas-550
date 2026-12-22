@@ -6,7 +6,8 @@
 - [x] Ativar os links de pagamento fornecidos para Pregações e Completo.
 - [x] Remover o link e as referências de suporte por WhatsApp.
 
-- [ ] Pixel Meta PageView/InitiateCheckout — ID recebido; instalação suspensa por restrições de dados sensíveis no contexto religioso, aguardando elegibilidade compatível com a política da Meta.
+- [x] Pixel LowTrack (lt_px_53403f697785) instalado na página de vendas; visita registrada ao abrir e checkout conferido nos dois planos.
+- [ ] Banner de consentimento para o rastreamento externo — aguardando a escolha do proprietário.
 
 - [x] Galeria com arraste, encaixe e pontinhos; toque abre sem abrir durante arraste.
 - [x] Ocultar barra fixa na seção final e no rodapé.

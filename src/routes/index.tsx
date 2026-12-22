@@ -30,6 +30,12 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [
+      // LowTrack — pixel de rastreamento das campanhas do proprietário
+      {
+        children: `window.pixelId = "lt_px_53403f697785"; var a = document.createElement("script"); a.setAttribute("async", ""); a.setAttribute("defer", ""); a.setAttribute("src", "https://lowtrack.com.br/pixel.js"); document.head.appendChild(a);`,
+      },
+    ],
   }),
   component: Index,
 });
