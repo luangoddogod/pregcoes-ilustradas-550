@@ -32,3 +32,4 @@ use the editor.
 ## Project architecture
 - Keep this sales page at the index route; in-page anchors follow the single-page brief.
 - Keep offer prices, external checkout/support links and original media references in src/lib/offer.ts so owners can configure them centrally.
+- Read and write visitor consent only through src/lib/consent.ts; campaign tags load in src/components/tracking-pixels.tsx behind canTrack("advertising"), never as static head scripts.

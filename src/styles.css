@@ -1808,3 +1808,219 @@ footer .wrap > span {
 .page-lightbox h2 {
   padding-right: 52px;
 }
+
+/* ---------- Consent banner ---------- */
+.consent-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: oklch(0.284 0.027 65 / 0.55);
+}
+.consent-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 91;
+  margin: auto;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border);
+  background: var(--card);
+  box-shadow: 0 18px 48px var(--paper-shadow);
+}
+.consent-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 91;
+  padding: 22px 24px calc(22px + env(safe-area-inset-bottom));
+  border-top: 2px solid var(--border);
+  background: var(--card);
+  box-shadow: 0 -12px 32px var(--paper-shadow);
+}
+.consent-title {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+.consent-text {
+  margin-bottom: 10px;
+}
+.consent-policy {
+  font-weight: 700;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.consent-help {
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 18px;
+}
+.consent-gpc {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--yellow-soft);
+  font-size: 15px;
+}
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.consent-choice {
+  flex: 1 1 180px;
+  min-height: 52px;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--primary);
+  background: var(--card);
+  color: var(--foreground);
+  font-weight: 800;
+  box-shadow: 0 4px 0 var(--primary-shadow);
+}
+.consent-choice:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--primary-shadow);
+}
+.consent-secondary {
+  margin-top: 14px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--muted-foreground);
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cookie-list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.cookie-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.cookie-row h3 {
+  font-size: 19px;
+}
+.cookie-row p {
+  margin: 2px 0 0;
+  font-size: 15px;
+}
+.cookie-always {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--green);
+  white-space: nowrap;
+}
+.cookie-switch input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  height: 30px;
+  margin: 0;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--secondary);
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+.cookie-switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 1px 3px var(--paper-shadow);
+  transition: transform 0.18s ease;
+}
+.cookie-switch input:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.cookie-switch input:checked::after {
+  transform: translateX(22px);
+}
+.cookie-switch input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.cookie-settings-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 16px;
+  font-size: 15px;
+}
+.policy-page {
+  max-width: 780px;
+  padding-top: 44px;
+  padding-bottom: 70px;
+}
+.policy-page h1 {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+.policy-lead {
+  font-size: 19px;
+}
+.policy-section {
+  margin-top: 30px;
+}
+.policy-section h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+.policy-section ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  color: var(--muted-foreground);
+}
+.policy-note {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+  .consent-dialog {
+    padding: 22px;
+  }
+  .consent-panel {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .consent-choice {
+    flex: 1 1 100%;
+  }
+}

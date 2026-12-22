@@ -7,7 +7,7 @@
 - [x] Remover o link e as referências de suporte por WhatsApp.
 
 - [x] Pixel LowTrack (lt_px_53403f697785) instalado na página de vendas; visita registrada ao abrir e checkout conferido nos dois planos.
-- [ ] Banner de consentimento para o rastreamento externo — aguardando a escolha do proprietário.
+- [x] Banner de consentimento para o rastreamento externo — aviso onde a lei exige, escolhas separadas por finalidade e link permanente de configurações no rodapé.
 
 - [x] Galeria com arraste, encaixe e pontinhos; toque abre sem abrir durante arraste.
 - [x] Ocultar barra fixa na seção final e no rodapé.

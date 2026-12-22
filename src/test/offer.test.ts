@@ -3,10 +3,14 @@ import { mostrarBarra, PLANOS } from "@/lib/offer";
 describe("Oferta definida no briefing", () => {
   it("mantém Pregações por R$ 10", () => expect(PLANOS.basico.valor).toBe(10));
   it("direciona a oferta de R$ 10 ao checkout fornecido", () => {
-    expect(PLANOS.basico.checkout).toBe("https://ggcheckout.app/checkout/v2/dSoXlxFPfyXeu3riM7SA2H");
+    expect(PLANOS.basico.checkout).toBe(
+      "https://ggcheckout.app/checkout/v2/dSoXlxFPfyXeu3riM7SA2H",
+    );
   });
   it("direciona a oferta de R$ 19,90 ao checkout fornecido", () => {
-    expect(PLANOS.completo.checkout).toBe("https://ggcheckout.app/checkout/v2/f77hRILi8dFModts0ja2EP");
+    expect(PLANOS.completo.checkout).toBe(
+      "https://ggcheckout.app/checkout/v2/f77hRILi8dFModts0ja2EP",
+    );
   });
   it("mantém Completo por R$ 19,90 e bônus por R$ 9,90 a mais", () => {
     expect(PLANOS.completo.valor).toBe(19.9);
