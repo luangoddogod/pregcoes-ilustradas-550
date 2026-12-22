@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep this sales page at the index route; in-page anchors follow the single-page brief.
+- Keep offer prices, external checkout/support links and original media references in src/lib/offer.ts so owners can configure them centrally.
