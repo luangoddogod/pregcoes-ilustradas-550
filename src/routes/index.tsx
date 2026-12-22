@@ -495,9 +495,32 @@ function Index() {
                       <Sparkles size={17} /> Mais completo
                     </span>
                   )}
-                  <div className={`bookshelf ${complete ? "full-shelf" : ""}`}>
-                    <Book />
-                    {complete && bonuses.map(([, kind]) => <Book kind={kind} key={kind} />)}
+                  <div
+                    className="bookshelf offer-pages"
+                    role="group"
+                    aria-label={`Folhas reais do material — ${PLANOS[plan].nome}`}
+                  >
+                    {PAGINAS.slice(0, 3).map((pagina) => (
+                      <img
+                        className="offer-sheet"
+                        src={pagina.src}
+                        alt={pagina.titulo}
+                        loading="lazy"
+                        width={900}
+                        height={1273}
+                        key={pagina.src}
+                      />
+                    ))}
+                    {complete && (
+                      <img
+                        className="offer-kids-cover"
+                        src={CAPA_KIDS}
+                        alt="Capa original do Mapas da Palavra Kids"
+                        loading="lazy"
+                        width={700}
+                        height={990}
+                      />
+                    )}
                   </div>
                   <h3>{PLANOS[plan].nome}</h3>
                   <p className="plan-description">

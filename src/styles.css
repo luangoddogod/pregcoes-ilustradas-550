@@ -761,6 +761,42 @@ img {
   transform: rotateY(-17deg) rotate(-3deg);
   overflow: hidden;
 }
+.bookshelf.offer-pages {
+  height: 180px;
+  gap: 0;
+  perspective: none;
+}
+.offer-sheet,
+.offer-kids-cover {
+  width: 82px;
+  height: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+  box-shadow: 3px 5px 12px var(--paper-shadow);
+}
+.offer-sheet + .offer-sheet {
+  margin-left: -18px;
+}
+.offer-sheet:nth-child(1) {
+  transform: rotate(-9deg) translateY(4px);
+}
+.offer-sheet:nth-child(2) {
+  position: relative;
+  z-index: 1;
+  transform: translateY(-5px);
+}
+.offer-sheet:nth-child(3) {
+  transform: rotate(9deg) translateY(4px);
+}
+.offer-kids-cover {
+  width: 20%;
+  max-width: 64px;
+  margin-left: 14px;
+}
+.complete .offer-sheet {
+  width: 26%;
+  max-width: 82px;
+}
 .book:after {
   content: "";
   position: absolute;
