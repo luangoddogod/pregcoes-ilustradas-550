@@ -3,10 +3,10 @@
 - [x] Verificar navegação, perguntas frequentes e comportamento da barra fixa.
 - [x] Selecionar cinco páginas reais do PDF e integrar à abertura, explicação e galeria.
 - [x] Verificar a capa real Kids recebida, integrada em WebP.
-- [ ] Ativar links de pagamento — o usuário enviará depois.
+- [x] Ativar os links de pagamento fornecidos para Pregações e Completo.
 - [x] Remover o link e as referências de suporte por WhatsApp.
 
-- [ ] Pixel Meta PageView/InitiateCheckout — suspenso por restrições de dados sensíveis no contexto religioso; ID também não foi fornecido.
+- [ ] Pixel Meta PageView/InitiateCheckout — ID recebido; instalação suspensa por restrições de dados sensíveis no contexto religioso, aguardando elegibilidade compatível com a política da Meta.
 
 - [x] Galeria com arraste, encaixe e pontinhos; toque abre sem abrir durante arraste.
 - [x] Ocultar barra fixa na seção final e no rodapé.

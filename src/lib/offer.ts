@@ -5,9 +5,8 @@ import pagina4 from "@/assets/pregacao-exemplo-4-900.webp.asset.json";
 import pagina5 from "@/assets/pregacao-exemplo-5-900.webp.asset.json";
 import capaKids from "@/assets/mapas-palavra-kids-k1.webp.asset.json";
 
-// Preencha estes links com os destinos reais antes de publicar.
-export const CHECKOUT_BASICO = "";
-export const CHECKOUT_COMPLETO = "";
+export const CHECKOUT_BASICO = "https://ggcheckout.app/checkout/v2/dSoXlxFPfyXeu3riM7SA2H";
+export const CHECKOUT_COMPLETO = "https://ggcheckout.app/checkout/v2/f77hRILi8dFModts0ja2EP";
 
 // Exemplos originais: páginas 1–5 do PDF enviado pelo proprietário.
 export const PAGINAS: { src: string; titulo: string }[] = [
