@@ -561,9 +561,11 @@ function Index() {
                   <button
                     className={`buy-button ${complete ? "" : "buy-button-outline"}`}
                     onClick={() => buy(plan)}
+                    data-checkout-cta={plan}
+                    aria-label={`Comprar agora — ${PLANOS[plan].nome}`}
                   >
-                    {complete ? "Quero o plano Completo" : "Quero só as pregações"}
-                    <ArrowRight size={20} />
+                    COMPRAR AGORA
+                    <ArrowRight size={20} aria-hidden="true" />
                   </button>
                   <span className="plan-guarantee">
                     <ShieldCheck size={15} /> Você tem 7 dias de garantia
