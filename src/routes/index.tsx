@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { captureCheckoutParams, checkoutUrl } from "@/lib/checkout-attribution";
 import { CAPA_KIDS, PAGINAS, PLANOS, mostrarBarra } from "@/lib/offer";
 
 const description =
@@ -223,6 +224,7 @@ function Index() {
   }, [galleryApi]);
   useEffect(() => {
     setHydrated(true);
+    captureCheckoutParams();
     const heroObserver = new IntersectionObserver(([entry]) =>
       setHeroVisible(entry?.isIntersecting ?? true),
     );
@@ -263,7 +265,7 @@ function Index() {
       setNotice("O link de pagamento deste plano ainda está sendo preparado. Volte em breve.");
       return;
     }
-    window.location.assign(offer.checkout);
+    window.location.assign(checkoutUrl(offer.checkout));
   }
   return (
     <>
