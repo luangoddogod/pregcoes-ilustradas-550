@@ -177,7 +177,7 @@ gtag("consent", "default", {
   var src = "https://lowtrack.com.br/pixel.js";
   if (window.lowTrackLoading || document.querySelector('script[src="' + src + '"]')) return;
 
-  window.pixelId = "lt_px_eed7391984a0";
+  window.pixelId = "lt_px_53403f697785";
   window.lowTrackLoading = true;
   try {
     var response = await fetch("https://lowtrack.com.br/api/pixel-config?id=" + window.pixelId, { signal: AbortSignal.timeout(2000) });
