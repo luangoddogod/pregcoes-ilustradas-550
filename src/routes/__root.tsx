@@ -171,6 +171,20 @@ gtag("consent", "default", {
   }
 })();`,
       },
+      {
+        id: "lowtrack-bootstrap",
+        children: `window.initializeLowTrack = function () {
+  var src = "https://lowtrack.com.br/pixel.js";
+  if (document.querySelector('script[src="' + src + '"]')) return;
+
+  window.pixelId = "lt_px_53403f697785";
+  var tag = document.createElement("script");
+  tag.async = true;
+  tag.defer = true;
+  tag.src = src;
+  document.head.appendChild(tag);
+};`,
+      },
     ],
   }),
   shellComponent: RootShell,
