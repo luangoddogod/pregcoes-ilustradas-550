@@ -2,8 +2,6 @@ import { useEffect } from "react";
 import { canTrack, onConsentChange } from "@/lib/consent";
 
 const META_PIXEL_ID = "1172023332042588";
-const LOWTRACK_PIXEL_ID = "lt_px_53403f697785";
-const LOWTRACK_SRC = "https://lowtrack.com.br/pixel.js";
 
 type Fbq = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
@@ -18,6 +16,7 @@ declare global {
     fbq?: Fbq;
     _fbq?: Fbq;
     pixelId?: string;
+    initializeLowTrack?: () => void;
   }
 }
 
@@ -46,16 +45,6 @@ function loadMetaPixel() {
   window.fbq("track", "PageView");
 }
 
-function loadLowTrack() {
-  if (document.querySelector(`script[src="${LOWTRACK_SRC}"]`)) return;
-  window.pixelId = LOWTRACK_PIXEL_ID;
-  const tag = document.createElement("script");
-  tag.setAttribute("async", "");
-  tag.setAttribute("defer", "");
-  tag.setAttribute("src", LOWTRACK_SRC);
-  document.head.appendChild(tag);
-}
-
 /**
  * Loads the owner's campaign tracking only after the visitor grants the
  * `advertising` purpose, and again when a grant arrives from another tab.
@@ -68,12 +57,16 @@ export function TrackingPixels() {
       void canTrack("advertising").then((granted) => {
         if (!granted || !active) return;
         loadMetaPixel();
-        loadLowTrack();
+        window.initializeLowTrack?.();
       });
     };
 
     tryLoad();
-    return onConsentChange(tryLoad);
+    const unsubscribe = onConsentChange(tryLoad);
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, []);
 
   return null;
