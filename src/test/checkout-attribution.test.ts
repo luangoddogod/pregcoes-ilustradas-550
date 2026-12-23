@@ -13,7 +13,11 @@ describe("Atribuição dos checkouts", () => {
   });
 
   it.each(["basico", "completo"] as const)("preserva o destino %s e repassa UTMs", async (plan) => {
-    window.history.replaceState({}, "", "/?utm_source=teste&utm_campaign=campanha&fbclid=falso&src=anuncio&sck=criativo");
+    window.history.replaceState(
+      {},
+      "",
+      "/?utm_source=teste&utm_campaign=campanha&fbclid=falso&src=anuncio&sck=criativo",
+    );
     const url = new URL(await checkoutUrl(PLANOS[plan].checkout));
     expect(url.pathname).toBe(new URL(PLANOS[plan].checkout).pathname);
     expect(url.searchParams.get("utm_source")).toBe("teste");
@@ -33,15 +37,27 @@ describe("Atribuição dos checkouts", () => {
   });
 
   it("preserva product_id e parâmetros originais sem duplicar chaves", async () => {
-    window.history.replaceState({}, "", "/?product_id=invasor&utm_source=novo&utm_source=duplicado");
-    const url = new URL(await checkoutUrl(`${PLANOS.basico.checkout}?product_id=original&utm_source=destino&coupon=desconto`));
+    window.history.replaceState(
+      {},
+      "",
+      "/?product_id=invasor&utm_source=novo&utm_source=duplicado",
+    );
+    const url = new URL(
+      await checkoutUrl(
+        `${PLANOS.basico.checkout}?product_id=original&utm_source=destino&coupon=desconto`,
+      ),
+    );
     expect(url.searchParams.get("product_id")).toBe("original");
     expect(url.searchParams.getAll("utm_source")).toEqual(["destino"]);
     expect(url.searchParams.get("coupon")).toBe("desconto");
   });
 
   it("exclui credenciais da URL e de valores legados na sessão", async () => {
-    window.history.replaceState({}, "", "/?utm_source=teste&access_token=privado&api_key=privado&utm_secret=privado&email=pessoal");
+    window.history.replaceState(
+      {},
+      "",
+      "/?utm_source=teste&access_token=privado&api_key=privado&utm_secret=privado&email=pessoal",
+    );
     expect((await captureCheckoutParams()).toString()).toBe("utm_source=teste");
     expect(sessionStorage.getItem("checkout-attribution")).toBe("utm_source=teste");
     window.history.replaceState({}, "", "/");
@@ -60,9 +76,13 @@ describe("Atribuição dos checkouts", () => {
 
   it("mantém checkout funcional se o navegador bloquear sessionStorage", async () => {
     window.history.replaceState({}, "", "/?utm_source=teste");
-    const spy = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("blocked"); });
+    const spy = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
     try {
-      expect(new URL(await checkoutUrl(PLANOS.basico.checkout)).searchParams.get("utm_source")).toBe("teste");
+      expect(
+        new URL(await checkoutUrl(PLANOS.basico.checkout)).searchParams.get("utm_source"),
+      ).toBe("teste");
     } finally {
       spy.mockRestore();
     }

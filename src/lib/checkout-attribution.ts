@@ -3,8 +3,21 @@ import { canTrack } from "@/lib/consent";
 const STORAGE_KEY = "checkout-attribution";
 const CHECKOUT_ORIGIN = "https://ggcheckout.app";
 const ATTRIBUTION_PARAMS = new Set([
-  "fbclid", "gclid", "gbraid", "wbraid", "ttclid", "tbclid", "msclkid",
-  "src", "sck", "xcod", "click_id", "campaign_id", "adset_id", "ad_id", "subid",
+  "fbclid",
+  "gclid",
+  "gbraid",
+  "wbraid",
+  "ttclid",
+  "tbclid",
+  "msclkid",
+  "src",
+  "sck",
+  "xcod",
+  "click_id",
+  "campaign_id",
+  "adset_id",
+  "ad_id",
+  "subid",
 ]);
 
 function sanitizedParams(search: string) {
@@ -48,7 +61,9 @@ export async function checkoutUrl(checkout: string) {
   const destination = new URL(checkout);
   if (destination.origin !== CHECKOUT_ORIGIN) return checkout;
 
-  const originalKeys = new Set([...destination.searchParams.keys()].map((key) => key.toLowerCase()));
+  const originalKeys = new Set(
+    [...destination.searchParams.keys()].map((key) => key.toLowerCase()),
+  );
   for (const [key, value] of await captureCheckoutParams()) {
     if (!originalKeys.has(key.toLowerCase())) {
       destination.searchParams.set(key, value);

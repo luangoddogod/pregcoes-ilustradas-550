@@ -226,9 +226,15 @@ function Index() {
   }, [galleryApi]);
   useEffect(() => {
     setHydrated(true);
-    const captureAttribution = () => { void captureCheckoutParams(); };
+    const captureAttribution = () => {
+      void captureCheckoutParams();
+    };
     captureAttribution();
     const unsubscribeConsent = onConsentChange(captureAttribution);
+    const resetCheckout = () => {
+      checkoutPending.current = false;
+    };
+    window.addEventListener("pageshow", resetCheckout);
     const heroObserver = new IntersectionObserver(([entry]) =>
       setHeroVisible(entry?.isIntersecting ?? true),
     );
@@ -258,6 +264,7 @@ function Index() {
     document.querySelectorAll(".reveal").forEach((el) => sections.observe(el));
     return () => {
       unsubscribeConsent();
+      window.removeEventListener("pageshow", resetCheckout);
       heroObserver.disconnect();
       plansObserver.disconnect();
       endObserver.disconnect();
@@ -277,8 +284,6 @@ function Index() {
     } catch {
       // Tracking failures must never prevent checkout navigation.
       window.location.assign(offer.checkout);
-    } finally {
-      checkoutPending.current = false;
     }
   }
   return (

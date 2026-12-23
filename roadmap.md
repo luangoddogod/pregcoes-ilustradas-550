@@ -1,4 +1,5 @@
 # Tarefas
+
 - [x] Criar a página única com todas as seções e adaptação ao celular.
 - [x] Verificar navegação, perguntas frequentes e comportamento da barra fixa.
 - [x] Selecionar cinco páginas reais do PDF e integrar à abertura, explicação e galeria.
@@ -8,6 +9,8 @@
 
 - [x] Atualizar o LowTrack para lt_px_eed7391984a0 e preservar a permissão de Publicidade.
 - [x] Centralizar atribuição dos dois checkouts, sanitizar credenciais e reaproveitar a mesma aba.
+- [x] Testar os dois botões, reaproveitamento da mesma aba, recusa de publicidade, configuração divergente e carregamentos únicos com serviços externos simulados, sem compra.
+- [x] Conferir o novo arquivo Meta, preservar o mesmo ID sem duplicar a instalação e esclarecer o que foi instalado e o que aguarda os painéis.
 - [ ] Corrigir no painel LowTrack o Pixel Meta divergente e a detecção Lowify para GGCheckout; aguarda o proprietário.
 - [ ] Confirmar a origem do InitiateCheckout por oferta nos painéis GGCheckout/Meta antes de adicionar outro envio.
 - [ ] Confirmar recebimento dos eventos nos painéis Meta e LowTrack; serviços não conectados neste projeto.

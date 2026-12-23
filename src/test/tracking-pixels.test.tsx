@@ -16,7 +16,9 @@ afterEach(() => {
   delete window.fbq;
   delete window._fbq;
   delete window.initializeLowTrack;
-  document.querySelectorAll('script[src="https://connect.facebook.net/en_US/fbevents.js"]').forEach((tag) => tag.remove());
+  document
+    .querySelectorAll('script[src="https://connect.facebook.net/en_US/fbevents.js"]')
+    .forEach((tag) => tag.remove());
 });
 
 describe("Pixels das campanhas", () => {
@@ -32,8 +34,14 @@ describe("Pixels das campanhas", () => {
     expect(window.fbq?.queue.filter((args) => Array.isArray(args) && args[0] === "init")).toEqual([
       ["init", "1172023332042588", {}, { agent: "lovable" }],
     ]);
-    expect(window.fbq?.queue.filter((args) => Array.isArray(args) && args[0] === "track" && args[1] === "PageView")).toEqual([["track", "PageView"]]);
-    expect(document.querySelectorAll('script[src="https://connect.facebook.net/en_US/fbevents.js"]')).toHaveLength(1);
+    expect(
+      window.fbq?.queue.filter(
+        (args) => Array.isArray(args) && args[0] === "track" && args[1] === "PageView",
+      ),
+    ).toEqual([["track", "PageView"]]);
+    expect(
+      document.querySelectorAll('script[src="https://connect.facebook.net/en_US/fbevents.js"]'),
+    ).toHaveLength(1);
   });
 
   it("não carrega pixels quando Publicidade está desabilitada", async () => {
