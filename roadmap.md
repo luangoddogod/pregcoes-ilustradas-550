@@ -6,7 +6,11 @@
 - [x] Ativar os links de pagamento fornecidos para Pregações e Completo.
 - [x] Remover o link e as referências de suporte por WhatsApp.
 
-- [x] Pixel LowTrack (lt_px_53403f697785) instalado na página de vendas; visita registrada ao abrir e checkout conferido nos dois planos.
+- [x] Atualizar o LowTrack para lt_px_eed7391984a0 e preservar a permissão de Publicidade.
+- [x] Centralizar atribuição dos dois checkouts, sanitizar credenciais e reaproveitar a mesma aba.
+- [ ] Corrigir no painel LowTrack o Pixel Meta divergente e a detecção Lowify para GGCheckout; aguarda o proprietário.
+- [ ] Confirmar a origem do InitiateCheckout por oferta nos painéis GGCheckout/Meta antes de adicionar outro envio.
+- [ ] Confirmar recebimento dos eventos nos painéis Meta e LowTrack; serviços não conectados neste projeto.
 - [x] Banner de consentimento para o rastreamento externo — aviso onde a lei exige, escolhas separadas por finalidade e link permanente de configurações no rodapé.
 
 - [x] Galeria com arraste, encaixe e pontinhos; toque abre sem abrir durante arraste.

@@ -173,16 +173,31 @@ gtag("consent", "default", {
       },
       {
         id: "lowtrack-bootstrap",
-        children: `window.initializeLowTrack = function () {
+        children: `window.initializeLowTrack = async function () {
   var src = "https://lowtrack.com.br/pixel.js";
-  if (document.querySelector('script[src="' + src + '"]')) return;
+  if (window.lowTrackLoading || document.querySelector('script[src="' + src + '"]')) return;
 
-  window.pixelId = "lt_px_53403f697785";
+  window.pixelId = "lt_px_eed7391984a0";
+  window.lowTrackLoading = true;
+  try {
+    var response = await fetch("https://lowtrack.com.br/api/pixel-config?id=" + window.pixelId, { signal: AbortSignal.timeout(2000) });
+    if (!response.ok) throw new Error("LowTrack configuration unavailable");
+    var config = await response.json();
+    if (config.pixel_id && String(config.pixel_id) !== "1172023332042588") {
+      window.lowTrackConfigurationMismatch = true;
+      return;
+    }
+    if (!window.lowTrackAdvertisingAllowed) return;
   var tag = document.createElement("script");
   tag.async = true;
   tag.defer = true;
   tag.src = src;
   document.head.appendChild(tag);
+  } catch (error) {
+    // Fail closed: checkout does not depend on the tracking service.
+  } finally {
+    window.lowTrackLoading = false;
+  }
 };`,
       },
     ],

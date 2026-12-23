@@ -17,14 +17,25 @@ declare global {
     _fbq?: Fbq;
     pixelId?: string;
     initializeLowTrack?: () => void;
+    lowTrackAdvertisingAllowed?: boolean;
   }
 }
 
 function loadMetaPixel() {
   if (window.fbq) return;
 
+  let initialized = false;
+  let pageViewSent = false;
   const n = ((...args: unknown[]) => {
-    if (n.callMethod) n.callMethod(...args);
+    if (args[0] === "init") {
+      if (String(args[1]) !== META_PIXEL_ID || initialized) return;
+      initialized = true;
+    }
+    if (args[0] === "track" && args[1] === "PageView") {
+      if (pageViewSent) return;
+      pageViewSent = true;
+    }
+    if (n.callMethod) n.callMethod.apply(n, args);
     else n.queue.push(args);
   }) as Fbq;
   n.push = n;
@@ -41,7 +52,7 @@ function loadMetaPixel() {
   if (first?.parentNode) first.parentNode.insertBefore(tag, first);
   else document.head.appendChild(tag);
 
-  window.fbq("init", META_PIXEL_ID);
+  window.fbq("init", META_PIXEL_ID, {}, { agent: "lovable" });
   window.fbq("track", "PageView");
 }
 
@@ -55,8 +66,18 @@ export function TrackingPixels() {
 
     const tryLoad = () => {
       void canTrack("advertising").then((granted) => {
-        if (!granted || !active) return;
+        if (!active) return;
+        window.lowTrackAdvertisingAllowed = granted;
+        if (!granted) {
+          window.fbq?.("consent", "revoke");
+          // LowTrack has no public revoke API: a fresh page removes its listeners.
+          if (document.querySelector('script[src="https://lowtrack.com.br/pixel.js"]')) {
+            window.location.reload();
+          }
+          return;
+        }
         loadMetaPixel();
+        window.fbq?.("consent", "grant");
         window.initializeLowTrack?.();
       });
     };

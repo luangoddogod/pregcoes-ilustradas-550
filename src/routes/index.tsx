@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { captureCheckoutParams, checkoutUrl } from "@/lib/checkout-attribution";
+import { onConsentChange } from "@/lib/consent";
 import { CAPA_KIDS, PAGINAS, PLANOS, mostrarBarra } from "@/lib/offer";
 
 const description =
@@ -213,6 +214,7 @@ function Index() {
   const [hydrated, setHydrated] = useState(false);
   const [image, setImage] = useState<{ src: string; titulo: string } | null>(null);
   const [notice, setNotice] = useState("");
+  const checkoutPending = useRef(false);
   useEffect(() => {
     if (!galleryApi) return;
     const updatePage = () => setSelectedPage(galleryApi.selectedScrollSnap());
@@ -224,7 +226,9 @@ function Index() {
   }, [galleryApi]);
   useEffect(() => {
     setHydrated(true);
-    captureCheckoutParams();
+    const captureAttribution = () => { void captureCheckoutParams(); };
+    captureAttribution();
+    const unsubscribeConsent = onConsentChange(captureAttribution);
     const heroObserver = new IntersectionObserver(([entry]) =>
       setHeroVisible(entry?.isIntersecting ?? true),
     );
@@ -253,19 +257,29 @@ function Index() {
     );
     document.querySelectorAll(".reveal").forEach((el) => sections.observe(el));
     return () => {
+      unsubscribeConsent();
       heroObserver.disconnect();
       plansObserver.disconnect();
       endObserver.disconnect();
       sections.disconnect();
     };
   }, []);
-  function buy(plan: "basico" | "completo") {
+  async function buy(plan: "basico" | "completo") {
+    if (checkoutPending.current) return;
     const offer = PLANOS[plan];
     if (!offer.checkout) {
       setNotice("O link de pagamento deste plano ainda está sendo preparado. Volte em breve.");
       return;
     }
-    window.location.assign(checkoutUrl(offer.checkout));
+    checkoutPending.current = true;
+    try {
+      window.location.assign(await checkoutUrl(offer.checkout));
+    } catch {
+      // Tracking failures must never prevent checkout navigation.
+      window.location.assign(offer.checkout);
+    } finally {
+      checkoutPending.current = false;
+    }
   }
   return (
     <>
